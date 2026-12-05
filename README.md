@@ -1,4 +1,4 @@
-# Công Nhật
+# Hạt Việt Food
 
 Ứng dụng React quản lý danh sách công nhân và ghi nhận giờ vào ca, tan ca bằng Firebase Realtime Database.
 

@@ -705,10 +705,10 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#dashboard" aria-label="Công Nhật">
+        <a className="brand" href="#dashboard" aria-label="Hạt Việt Food">
           <span className="brand-mark"><Factory size={21} /></span>
           <span className="brand-copy">
-            <strong>Công Nhật</strong>
+            <strong>Hạt Việt Food</strong>
             <small>QUẢN LÝ NHÂN SỰ</small>
           </span>
         </a>
@@ -1455,7 +1455,7 @@ function App() {
           )}
 
           <footer className="page-footer">
-            <span>© 2026 Công Nhật</span>
+            <span>© 2026 Hạt Việt Food</span>
             <span>Hệ thống quản lý chấm công</span>
           </footer>
         </div>
