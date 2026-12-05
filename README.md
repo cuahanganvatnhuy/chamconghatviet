@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Thông tin Firebase hiện được lưu trong `.env.local` và không được đưa vào Git. Khi cấu hình cho môi trường khác, sao chép `.env.example` thành `.env.local` rồi điền cấu hình Firebase.
+Ứng dụng đã có sẵn cấu hình Firebase Web của dự án trong `src/firebase.js`, vì vậy chạy local hoặc deploy Netlify không cần tạo biến môi trường Firebase. Nếu muốn ghi đè cấu hình khi phát triển, có thể dùng `.env.local` và không đưa file này lên Git. Cấu hình Firebase Web được gửi tới trình duyệt; không đặt khóa tài khoản dịch vụ Firebase Admin trong ứng dụng.
 
 ## Firebase Realtime Database
 
@@ -26,7 +26,7 @@ Cần tạo Realtime Database cho dự án Firebase và cấu hình quy tắc tr
 
 Firebase Hosting phục vụ giao diện React tĩnh; nó không tự chạy lịch chấm công. Cấu hình trong `firebase.json` dùng thư mục `dist` và hỗ trợ các đường dẫn của ứng dụng.
 
-Từ thư mục dự án, bảo đảm `.env.local` đã có cấu hình Firebase rồi chạy:
+Từ thư mục dự án chạy:
 
 ```sh
 npm run build
@@ -35,7 +35,11 @@ firebase use chamcongtud
 firebase deploy --only hosting
 ```
 
-Nếu chưa có Firebase CLI, cài một lần bằng `npm install -g firebase-tools`. Sau khi triển khai, Firebase sẽ hiển thị địa chỉ hosting dạng `https://chamcongtud.web.app`. Không đưa `.env.local` lên GitHub.
+Nếu chưa có Firebase CLI, cài một lần bằng `npm install -g firebase-tools`. Sau khi triển khai, Firebase sẽ hiển thị địa chỉ hosting dạng `https://chamcongtud.web.app`.
+
+### Netlify
+
+Kết nối repository GitHub với Netlify và chọn nhánh `main`. Tệp `netlify.toml` tự đặt lệnh build `npm run build` và thư mục xuất bản `dist`; không cần nhập biến Firebase trong Netlify. Sau lần kết nối đầu tiên, mỗi lần cập nhật nhánh đã chọn, Netlify sẽ tự build và deploy lại. Netlify chỉ host giao diện; lịch chấm công vẫn chạy riêng bằng GitHub Actions.
 
 ## Tự động chấm công
 
